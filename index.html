@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Notification Tracker — KodNest Premium</title>
+  <link rel="stylesheet" href="design-system/index.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top navigation bar -->
+    <header class="app-nav" role="banner">
+      <a href="#/" class="app-nav-brand">Job Notification Tracker</a>
+      <nav class="app-nav-wrap" aria-label="Main">
+        <button type="button" class="app-nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span class="app-nav-toggle-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+        <ul class="app-nav-links" id="nav-links">
+          <li><a href="#/dashboard">Dashboard</a></li>
+          <li><a href="#/saved">Saved</a></li>
+          <li><a href="#/digest">Digest</a></li>
+          <li><a href="#/settings">Settings</a></li>
+          <li><a href="#/jt/proof">Proof</a></li>
+          <li><a href="#/jt/07-test">Test</a></li>
+          <li><a href="#/jt/08-ship" id="nav-link-ship">Ship</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Page content (one per route) -->
+    <main class="app-main" role="main">
+      <!-- Landing (/) -->
+      <section class="app-page app-page-landing" data-route="" id="page-home">
+        <div class="landing-hero">
+          <h1 class="landing-headline">Stop Missing The Right Jobs.</h1>
+          <p class="landing-subtext">Precision-matched job discovery delivered daily at 9AM.</p>
+          <a href="#/settings" class="btn btn-primary landing-cta">Start Tracking</a>
+        </div>
+      </section>
+
+      <!-- Dashboard -->
+      <section class="app-page" data-route="dashboard" id="page-dashboard">
+        <div id="preferences-banner" class="preferences-banner card hidden" aria-hidden="true">
+          <p class="preferences-banner-text">Set your preferences to activate intelligent matching.</p>
+          <a href="#/settings" class="btn btn-primary btn-sm">Go to Settings</a>
+        </div>
+        <header class="page-context">
+          <h1 class="context-headline">Dashboard</h1>
+          <p class="context-subtext">Your matched jobs at a glance.</p>
+        </header>
+        <div class="filter-bar card" aria-label="Filter jobs">
+          <div class="filter-row">
+            <input type="search" id="filter-keyword" class="input filter-keyword" placeholder="Search title or company…" aria-label="Keyword search" />
+            <select id="filter-location" class="input filter-select" aria-label="Location">
+              <option value="">All locations</option>
+            </select>
+            <select id="filter-mode" class="input filter-select" aria-label="Work mode">
+              <option value="">All modes</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Onsite">Onsite</option>
+            </select>
+            <select id="filter-experience" class="input filter-select" aria-label="Experience">
+              <option value="">All experience</option>
+              <option value="Fresher">Fresher</option>
+              <option value="0-1">0-1</option>
+              <option value="1-3">1-3</option>
+              <option value="3-5">3-5</option>
+            </select>
+            <select id="filter-source" class="input filter-select" aria-label="Source">
+              <option value="">All sources</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Naukri">Naukri</option>
+              <option value="Indeed">Indeed</option>
+            </select>
+            <select id="filter-status" class="input filter-select" aria-label="Status">
+              <option value="">All</option>
+              <option value="Not Applied">Not Applied</option>
+              <option value="Applied">Applied</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Selected">Selected</option>
+            </select>
+            <select id="filter-sort" class="input filter-select" aria-label="Sort">
+              <option value="latest">Latest</option>
+              <option value="oldest">Oldest</option>
+              <option value="company">Company A–Z</option>
+              <option value="matchScore">Match Score</option>
+              <option value="salary">Salary</option>
+            </select>
+          </div>
+          <div class="filter-row filter-toggle-row">
+            <label class="toggle-label">
+              <input type="checkbox" id="filter-show-matches-only" aria-label="Show only jobs above my threshold" />
+              Show only jobs above my threshold
+            </label>
+          </div>
+        </div>
+        <div id="dashboard-jobs" class="jobs-grid" role="list"></div>
+        <div id="dashboard-empty" class="empty-state empty-state-premium hidden" aria-hidden="true">
+          <div class="empty-state-icon" aria-hidden="true"></div>
+          <h2 class="empty-state-title">No roles match your criteria</h2>
+          <p class="empty-state-text">Adjust filters or lower threshold.</p>
+        </div>
+      </section>
+
+      <!-- Saved -->
+      <section class="app-page" data-route="saved" id="page-saved">
+        <header class="page-context">
+          <h1 class="context-headline">Saved</h1>
+          <p class="context-subtext">Jobs you’ve bookmarked for later.</p>
+        </header>
+        <div id="saved-jobs" class="jobs-grid" role="list"></div>
+        <div id="saved-empty" class="empty-state empty-state-premium" aria-hidden="true">
+          <div class="empty-state-icon" aria-hidden="true"></div>
+          <h2 class="empty-state-title">No saved jobs yet</h2>
+          <p class="empty-state-text">Save jobs from your dashboard to see them here. Your saved list stays private and is stored on this device.</p>
+          <a href="#/dashboard" class="btn btn-primary empty-state-cta">Browse jobs</a>
+        </div>
+      </section>
+
+      <!-- Digest -->
+      <section class="app-page" data-route="digest" id="page-digest">
+        <header class="page-context">
+          <h1 class="context-headline">Digest</h1>
+          <p class="context-subtext">Your daily summary, delivered at 9AM.</p>
+        </header>
+        <div id="digest-block-no-prefs" class="digest-block-no-prefs card hidden" aria-hidden="true">
+          <p class="digest-block-text">Set preferences to generate a personalized digest.</p>
+          <a href="#/settings" class="btn btn-primary btn-sm">Go to Settings</a>
+        </div>
+        <div id="digest-actions-wrap" class="digest-actions-wrap hidden">
+          <button type="button" id="digest-generate-btn" class="btn btn-primary">Generate Today's 9AM Digest (Simulated)</button>
+          <div class="digest-secondary-actions hidden" id="digest-secondary-actions">
+            <button type="button" id="digest-copy-btn" class="btn btn-secondary btn-sm">Copy Digest to Clipboard</button>
+            <a id="digest-email-btn" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Create Email Draft</a>
+          </div>
+        </div>
+        <p id="digest-sim-note" class="digest-sim-note caption hidden" aria-hidden="true">Demo Mode: Daily 9AM trigger simulated manually.</p>
+        <div id="digest-card-wrap" class="digest-card-wrap hidden">
+          <div id="digest-card" class="digest-card card">
+            <header class="digest-card-header">
+              <h2 id="digest-header" class="digest-title">Top 10 Jobs For You — 9AM Digest</h2>
+              <p id="digest-date" class="digest-date caption"></p>
+            </header>
+            <div id="digest-list" class="digest-list" role="list"></div>
+            <footer class="digest-card-footer">
+              <p id="digest-footer" class="digest-footer-text caption">This digest was generated based on your preferences.</p>
+            </footer>
+          </div>
+        </div>
+        <div id="digest-empty-no-matches" class="empty-state digest-empty-no-matches hidden" aria-hidden="true">
+          <p class="empty-state-text">No matching roles today. Check again tomorrow.</p>
+        </div>
+        <div id="digest-status-updates-wrap" class="digest-status-updates-wrap">
+          <h2 class="digest-section-title">Recent Status Updates</h2>
+          <div id="digest-status-updates-list" class="digest-status-updates-list" role="list"></div>
+          <p id="digest-status-updates-empty" class="digest-status-updates-empty caption">No recent status updates.</p>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="app-page" data-route="settings" id="page-settings">
+        <header class="page-context">
+          <h1 class="context-headline">Settings</h1>
+          <p class="context-subtext">Tell us what you’re looking for so we can match the right jobs.</p>
+        </header>
+        <form class="settings-form card" action="#" method="get" aria-label="Job preferences" id="settings-form">
+          <div class="form-field">
+            <label class="form-label" for="role-keywords">Role keywords</label>
+            <input type="text" id="role-keywords" class="input" name="roleKeywords" placeholder="e.g. Frontend, React, Product Manager (comma-separated)" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="preferred-locations">Preferred locations</label>
+            <select id="preferred-locations" class="input" name="preferredLocations" multiple aria-describedby="locations-desc" size="5">
+              <option value="Bangalore">Bangalore</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Gurgaon">Gurgaon</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Mysore">Mysore</option>
+              <option value="Noida">Noida</option>
+              <option value="Pune">Pune</option>
+              <option value="Coimbatore">Coimbatore</option>
+            </select>
+            <span id="locations-desc" class="caption form-hint">Hold Ctrl/Cmd to select multiple</span>
+          </div>
+          <div class="form-field">
+            <span class="form-label">Preferred mode</span>
+            <div class="checkbox-group" role="group" aria-label="Preferred work mode">
+              <label class="checkbox-label"><input type="checkbox" name="preferredMode" value="Remote" /> Remote</label>
+              <label class="checkbox-label"><input type="checkbox" name="preferredMode" value="Hybrid" /> Hybrid</label>
+              <label class="checkbox-label"><input type="checkbox" name="preferredMode" value="Onsite" /> Onsite</label>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="experience-level">Experience level</label>
+            <select id="experience-level" class="input" name="experienceLevel">
+              <option value="">Any</option>
+              <option value="Fresher">Fresher</option>
+              <option value="0-1">0-1</option>
+              <option value="1-3">1-3</option>
+              <option value="3-5">3-5</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="skills">Skills</label>
+            <input type="text" id="skills" class="input" name="skills" placeholder="e.g. React, Python, Java (comma-separated)" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="min-match-score">Minimum match score <span id="min-match-score-value">40</span></label>
+            <input type="range" id="min-match-score" class="input-range" name="minMatchScore" min="0" max="100" value="40" aria-describedby="min-match-desc" />
+            <span id="min-match-desc" class="caption form-hint">0–100. Jobs below this won't appear when "Show only matches" is on.</span>
+          </div>
+          <button type="submit" class="btn btn-primary">Save preferences</button>
+        </form>
+      </section>
+
+      <!-- Proof -->
+      <section class="app-page" data-route="proof" id="page-proof">
+        <header class="page-context proof-page-header">
+          <div class="proof-title-row">
+            <h1 class="context-headline">Proof</h1>
+            <span id="proof-status-badge" class="badge proof-status-badge" aria-live="polite">Not Started</span>
+          </div>
+          <p class="context-subtext">Artifact collection and verification.</p>
+        </header>
+        <h2 class="proof-project-title">Project 1 — Job Notification Tracker</h2>
+
+        <section class="proof-section card" aria-labelledby="proof-steps-heading">
+          <h3 id="proof-steps-heading" class="proof-section-heading">Step Completion Summary</h3>
+          <ul id="proof-step-summary" class="proof-step-list" role="list"></ul>
+        </section>
+
+        <section class="proof-section card" aria-labelledby="proof-artifacts-heading">
+          <h3 id="proof-artifacts-heading" class="proof-section-heading">Artifact Collection Inputs</h3>
+          <div class="proof-artifacts-form">
+            <div class="form-field">
+              <label class="form-label" for="proof-lovable-link">Lovable Project Link</label>
+              <input type="url" id="proof-lovable-link" class="input proof-url-input" placeholder="https://…" aria-describedby="proof-lovable-hint" />
+              <span id="proof-lovable-hint" class="proof-input-hint caption"></span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="proof-github-link">GitHub Repository Link</label>
+              <input type="url" id="proof-github-link" class="input proof-url-input" placeholder="https://github.com/…" aria-describedby="proof-github-hint" />
+              <span id="proof-github-hint" class="proof-input-hint caption"></span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="proof-deployed-link">Deployed URL (Vercel or equivalent)</label>
+              <input type="url" id="proof-deployed-link" class="input proof-url-input" placeholder="https://…" aria-describedby="proof-deployed-hint" />
+              <span id="proof-deployed-hint" class="proof-input-hint caption"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="proof-actions">
+          <button type="button" id="proof-copy-submission-btn" class="btn btn-primary">Copy Final Submission</button>
+        </div>
+      </section>
+
+      <!-- Test (07) -->
+      <section class="app-page" data-route="jt/07-test" id="page-test">
+        <header class="page-context">
+          <h1 class="context-headline">Test Checklist</h1>
+          <p class="context-subtext">Verify all items before shipping.</p>
+        </header>
+        <div id="test-summary" class="test-summary card">
+          <p id="test-summary-text" class="test-summary-text">Tests Passed: <span id="test-passed-count">0</span> / 10</p>
+          <p id="test-summary-warning" class="test-summary-warning hidden" aria-hidden="true">Resolve all issues before shipping.</p>
+        </div>
+        <div class="test-actions">
+          <button type="button" id="test-reset-btn" class="btn btn-secondary btn-sm">Reset Test Status</button>
+        </div>
+        <ul id="test-checklist" class="test-checklist card" role="list" aria-label="Pre-ship test checklist"></ul>
+      </section>
+
+      <!-- Ship (08) -->
+      <section class="app-page" data-route="jt/08-ship" id="page-ship">
+        <header class="page-context">
+          <h1 class="context-headline">Ship</h1>
+          <p class="context-subtext">You're ready to ship.</p>
+        </header>
+        <div class="empty-state ship-success card">
+          <p id="ship-message" class="empty-state-text">All tests passed. Add your artifact links on the Proof page to finalize.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Job detail modal -->
+    <div id="job-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="job-modal-title" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-content card">
+        <header class="modal-header">
+          <h2 id="job-modal-title" class="modal-title"></h2>
+          <button type="button" class="modal-close" aria-label="Close" data-close-modal></button>
+        </header>
+        <div class="modal-body">
+          <p id="job-modal-meta" class="job-modal-meta"></p>
+          <p id="job-modal-description" class="job-modal-description"></p>
+          <div id="job-modal-skills" class="job-modal-skills"></div>
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="job-modal-save">Save</button>
+          <a id="job-modal-apply" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Apply</a>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="jobs-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
